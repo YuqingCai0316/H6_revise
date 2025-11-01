@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-purple: #8B5CF6;
+    --primary-cyan: #06B6D4;
+    --dark-bg: #0F172A;
+    --card-bg: #1E293B;
+    --input-bg: #334155;
+    --text-light: #F1F5F9;
+    --text-muted: #94A3B8;
+    --success-green: #10B981;
+    --error-red: #EF4444;
+    --accent-pink: #EC4899;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header styling */
+header {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-cyan) 100%);
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Main container - split screen layout */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Left side - info panel */
+.info-panel {
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--dark-bg) 100%);
+    padding: 3rem 2.5rem;
+    border-right: 2px solid var(--input-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-panel h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--primary-purple), var(--primary-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.info-description {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.info-panel .features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--input-bg);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-cyan);
+}
+
+.feature-icon {
+    font-size: 1.8rem;
+}
+
+.feature-text {
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Right side - form panel */
+section {
+    background-color: var(--card-bg);
+    padding: 3rem 2.5rem;
+    overflow-y: auto;
+}
+
+h2#form-heading {
+    display: none;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+fieldset {
+    border: 1px solid var(--input-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background: rgba(51, 65, 85, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+legend {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary-cyan);
+    padding: 0 1rem;
+    letter-spacing: 0.5px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* Inline label for checkbox */
+.inline-label {
+    display: inline;
+}
+
+.required {
+    color: var(--accent-pink);
+    margin-left: 0.2rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background-color: var(--input-bg);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+    background-color: var(--card-bg);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+/* Checkbox styling */
+.form-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 0.8rem;
+    cursor: pointer;
+    accent-color: var(--primary-cyan);
+}
+
+/* Radio button styling */
+.form-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 0.8rem;
+    cursor: pointer;
+    accent-color: var(--primary-purple);
+}
+
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Button styling */
+.form-actions {
+    margin-top: 2.5rem;
+}
+
+button {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-cyan) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Error messages */
+.error {
+    color: var(--error-red);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
+}
+
+/* Result message */
+#resultMsg {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+}
+
+#resultMsg.accepted {
+    color: var(--success-green);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success-green);
+}
+
+/* Footer */
+footer {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid var(--input-bg);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .info-panel {
+        border-right: none;
+        border-bottom: 2px solid var(--input-bg);
+        padding: 2rem 1.5rem;
+    }
+
+    .info-panel h2 {
+        font-size: 2rem;
+    }
+
+    section {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .info-panel {
+        padding: 1.5rem 1rem;
+    }
+
+    .info-panel h2 {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding: 1.5rem 1rem;
+    }
+
+    fieldset {
+        padding: 1.2rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"] {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
